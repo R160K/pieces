@@ -17,7 +17,7 @@ def index():
         return("<html><body><h1>Pieces</h1><form method='POST' action='/login'><input name='handle' placeholder='Enter your handle'><button type='submit'>Login</button></form></body></html>")
     else:
         handle = lookup_handle(did)
-        return render_template('index.html', handle=handle, local_lookups=False)
+        return render_template('index.html', handle=handle, local_lookups=False, did=did)
     #     return (
     #     f"<html><body><h1>Pieces</h1><p>Logged in as {escape(handle)}</p>"
     #     "<form method='POST' action='/post'>"
@@ -33,4 +33,4 @@ def index_local():
     if not did:
         return("<html><body><h1>Pieces</h1><form method='POST' action='/login'><input name='handle' placeholder='Enter your handle'><button type='submit'>Login</button></form></body></html>")
     else:
-        return render_template('index.html', local_lookups=True)
+        return render_template('index.html', local_lookups=True, did=did)

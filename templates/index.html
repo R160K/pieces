@@ -18,12 +18,13 @@
 
 
         <!-- foot -->
-        <script>
-            HANDLE = '{{ handle | default("None") }}';
-            if (LOCAL_LOOKUPS) {
-                HANDLE = "Steve";
-            }
-            document.getElementById('handle').innerText = HANDLE;
+        <script type="module">
+            import { lookupHandle } from '/static/handle-lookup.js';
+
+            const handle = LOCAL_LOOKUPS
+                ? await lookupHandle({{ did | tojson }})
+                : {{ handle | default(none) | tojson }};
+            document.getElementById('handle').innerText = handle ?? 'None';
         </script>
     </body>
 </html>

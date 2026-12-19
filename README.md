@@ -28,7 +28,10 @@ python setup/venv_setup.py
 
 3. Activate the virtual environment:
 
-```bash/Powershell
+```bash
+. venv/bin/activate
+```
+```Powershell
 . .venv/Scripts/activate
 ```
 
