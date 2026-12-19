@@ -12,13 +12,17 @@ from stores import session_store, state_store
 
 HOSTNAME = os.environ.get('HOSTNAME', 'http://localhost:5000')
 
-keys=[json.loads(os.environ['OAUTH_PRIVATE_JWK'])]
+KEYS=[json.loads(os.environ['OAUTH_PRIVATE_JWK'])]
+SCOPE=(
+    f'atproto repo:{models.ids.AppBskyFeedPost}?action=create '
+    'rpc:app.bsky.actor.getProfile?aud=did:web:api.bsky.app#bsky_appview'
+)
 
 oauth_client = OAuthClient.confidential(
     client_id=f'{HOSTNAME}/oauth-client-metadata.json',
     redirect_uri=f'{HOSTNAME}/oauth/callback',
-    scope=f'atproto repo:{models.ids.AppBskyFeedPost}?action=create',
-    keys=[json.loads(os.environ['OAUTH_PRIVATE_JWK'])],
+    scope=SCOPE,
+    keys=KEYS,
     metadata={'client_name': 'Pieces', 'jwks_uri': f'{HOSTNAME}/oauth/jwks.json'},
     state_store=state_store,  # your database, see "Storing sessions"
     session_store=session_store,
@@ -81,11 +85,6 @@ def callback():
 
 
 @atproto_bff.post('/post')
-# def post():
-#     client = Client()
-#     client.login_oauth(oauth_client.restore(session['did']))
-#     client.send_post(request.form['text'])
-#     return redirect('/')
 def post():
     did = session.get('did')
     if not did:

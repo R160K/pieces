@@ -1,8 +1,18 @@
+# This script will provide an interface for accessing different types of data storage, whether in memory (cache/redis), a physical database, or perhaps even a client-side store.
+# The end goal, once a working option is available, is to store client data on a "private-PDS" service, rather than server-side.
+# Session data will probably need to be stored server-side, slightly undermining statelessness (though could explore options to store it locally on the browser, if it can be done securely).
+# TODO: (There may be an option in the future to run the client locally or server-side.)
+# Caching will also remain server-side.
+
 import json
 import redis
+
 from atproto import OAuthSessionData, OAuthStateData
+
 from flask import session
 
+
+# RedisStore class for managing session and state data for atproto in Redis
 class RedisStore:
     def __init__(self, r, prefix, data_cls, ttl=None, per_browser=False):
         self._r = r
@@ -28,7 +38,10 @@ class RedisStore:
     def delete(self, key):
         self._r.delete(self._make_key(key))
 
+# Connect to Redis server (adjust host and port as needed)
 r = redis.Redis(host='127.0.0.1', port=6379, db=0)
+
+# Create RedisStore instances for session and state data
 # Enable per_browser=True on session_store
 session_store = RedisStore(r, 'oauth-session', OAuthSessionData, per_browser=True)
 state_store = RedisStore(r, 'oauth-state', OAuthStateData, ttl=600)
