@@ -17,7 +17,7 @@ from markupsafe import escape
 
 # TODO: Work out a sustainable caching strategy for handle lookups. Currently this is just a simple in-memory cache, which will be lost on server restart and doesn't scale across multiple workers. Could use Redis or similar for a more robust solution.
 
-_resolver = IdResolver(timeout=5)  # 10 minutes cache for DNS/HTTPS lookups
+_resolver = IdResolver(timeout=5)
 
 HANDLE_TTL = 600  # seconds to keep a verified handle
 FAILURE_TTL = 60  # seconds before retrying after a failed lookup

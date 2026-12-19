@@ -4,4 +4,3 @@ flask
 #TEMPORARY:
 dotenv
 redis
-requests

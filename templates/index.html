@@ -1,0 +1,29 @@
+<html>
+    <head>
+        <title>Pieces</title>
+        <script>
+            LOCAL_LOOKUPS = {{ local_lookups | default(false) | tojson }};
+            LOCAL_CLIENT = false;
+        </script>
+    </head>
+    <body>
+        <h1>Pieces</h1>
+        <p>Welcome to Pieces!</p>
+        <p>Logged in as: <span id='handle'>None</span></p>
+        <form method='POST' action='/post'>
+            <textarea name='text' maxlength='300' required></textarea>
+            <button type='submit'>Post</button>
+        </form>
+        <form method='POST' action='/logout'><button type='submit'>Log out</button></form>
+
+
+        <!-- foot -->
+        <script>
+            HANDLE = '{{ handle | default("None") }}';
+            if (LOCAL_LOOKUPS) {
+                HANDLE = "Steve";
+            }
+            document.getElementById('handle').innerText = HANDLE;
+        </script>
+    </body>
+</html>
