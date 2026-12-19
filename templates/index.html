@@ -19,7 +19,9 @@
 
         <!-- foot -->
         <script type="module">
-            import { lookupHandle } from '/static/handle-lookup.js';
+            // Look up logged-in handle from DID
+            // (if not local, server will write it in)
+            import { lookupHandle } from '/static/local-lookups.js';
 
             const handle = LOCAL_LOOKUPS
                 ? await lookupHandle({{ did | tojson }})

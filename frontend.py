@@ -18,14 +18,6 @@ def index():
     else:
         handle = lookup_handle(did)
         return render_template('index.html', handle=handle, local_lookups=False, did=did)
-    #     return (
-    #     f"<html><body><h1>Pieces</h1><p>Logged in as {escape(handle)}</p>"
-    #     "<form method='POST' action='/post'>"
-    #     "<textarea name='text' maxlength='300' required></textarea>"
-    #     "<button type='submit'>Post</button></form>"
-    #     "<form method='POST' action='/logout'><button type='submit'>Log out</button></form>"
-    #     "</body></html>"
-    # )
 
 @frontend.get('/local')
 def index_local():
