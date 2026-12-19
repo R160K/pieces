@@ -3,7 +3,7 @@
         <title>Pieces</title>
         <script>
             LOCAL_LOOKUPS = {{ local_lookups | default(false) | tojson }};
-            LOCAL_CLIENT = false;
+            LOCAL_CLIENT = {{ local_client | default(false) | tojson }};
         </script>
     </head>
     <body>
