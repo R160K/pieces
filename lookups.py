@@ -22,12 +22,10 @@ _resolver = IdResolver(timeout=5)
 HANDLE_TTL = 600  # seconds to keep a verified handle
 FAILURE_TTL = 60  # seconds before retrying after a failed lookup
 
-_handle_cache = {}  # did -> (handle or None, expires_at)
-
 
 def lookup_handle(did):
     """Return the verified handle for a DID, or None if it can't be resolved/verified."""
-    cached = _handle_cache.get(did)
+    cached = stores.handle_cache.get(did)
     if cached and cached[1] > time.monotonic():
         return cached[0]
 
@@ -40,5 +38,5 @@ def lookup_handle(did):
         current_app.logger.exception('Handle lookup failed for %s', did)
 
     ttl = HANDLE_TTL if handle else FAILURE_TTL
-    _handle_cache[did] = (handle, time.monotonic() + ttl)
+    stores.handle_cache.set(did, (handle, time.monotonic() + ttl))
     return handle

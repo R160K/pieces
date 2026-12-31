@@ -11,6 +11,24 @@ from atproto import OAuthSessionData, OAuthStateData
 
 from flask import session
 
+import os
+
+REDIS_HOST = os.getenv('REDIS_HOST', '127.0.0.1')
+REDIS_PORT = int(os.getenv('REDIS_PORT', 6379))
+
+class MemoryStore:
+    def __init__(self):
+        self._data = {}
+
+    def get(self, key):
+        return self._data.get(key)
+
+    def set(self, key, value):
+        self._data[key] = value
+
+
+handle_cache = MemoryStore()
+
 
 # RedisStore class for managing session and state data for atproto in Redis
 class RedisStore:
@@ -39,7 +57,7 @@ class RedisStore:
         self._r.delete(self._make_key(key))
 
 # Connect to Redis server (adjust host and port as needed)
-r = redis.Redis(host='127.0.0.1', port=6379, db=0)
+r = redis.Redis(host=REDIS_HOST, port=REDIS_PORT, db=0)
 
 # Create RedisStore instances for session and state data
 # Enable per_browser=True on session_store

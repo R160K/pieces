@@ -14,7 +14,7 @@ HOSTNAME = os.environ.get('HOSTNAME', 'http://localhost:5000')
 def index():
     did = session.get('did')
     if not did:
-        return("<html><body><h1>Pieces</h1><form method='POST' action='/login'><input name='handle' placeholder='Enter your handle'><button type='submit'>Login</button></form></body></html>")
+        return render_template('login.html')
     else:
         handle = lookup_handle(did)
         return render_template('index.html', handle=handle, local_lookups=False, did=did)
@@ -23,6 +23,6 @@ def index():
 def index_local():
     did = session.get('did')
     if not did:
-        return("<html><body><h1>Pieces</h1><form method='POST' action='/login'><input name='handle' placeholder='Enter your handle'><button type='submit'>Login</button></form></body></html>")
+        return render_template('login.html')
     else:
         return render_template('index.html', local_lookups=True, did=did)
